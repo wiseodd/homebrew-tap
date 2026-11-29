@@ -16,6 +16,7 @@ defaults:
 jobs:
   test-bot:
     strategy:
+      fail-fast: false
       matrix:
         # Apple silicon only: no Intel macOS runner.
         os: [ macos-26, macos-15 ]
