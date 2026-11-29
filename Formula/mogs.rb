@@ -25,6 +25,7 @@ class Mogs < Formula
 
   # marimo ships native modules for its Copilot integration, which link these on Linux.
   on_linux do
+    depends_on "patchelf" => :build
     depends_on "glib"
     depends_on "libsecret"
   end
@@ -176,6 +177,11 @@ class Mogs < Formula
       (copilot/kind).glob("*/*").each do |dir|
         rm_r dir if dir != copilot/kind/os/arch
       end
+    end
+
+    # keytar.node links libsecret and glib but has no RUNPATH, so it can't find Homebrew's.
+    if OS.linux?
+      system "patchelf", "--set-rpath", HOMEBREW_PREFIX/"lib", copilot/"compiled/linux"/arch/"keytar.node"
     end
   end
 
