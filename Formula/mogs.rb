@@ -19,6 +19,10 @@ class Mogs < Formula
   depends_on "uv"
   depends_on "zeromq"
 
+  on_macos do
+    depends_on arch: :arm64
+  end
+
   # marimo ships native modules for its Copilot integration, which link these on Linux.
   on_linux do
     depends_on "glib"
