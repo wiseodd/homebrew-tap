@@ -6,6 +6,14 @@ class Sortes < Formula
   license "MIT"
   head "https://github.com/wiseodd/sortes.git", branch: "main"
 
+  bottle do
+    root_url "https://github.com/wiseodd/homebrew-tap/releases/download/sortes-1.0.0"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "e3a5d912c440a66effbbadb6af25f369499ce97778302e99ae4750387dc0c50d"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "e6c2461bbd2cc28fbefe1999ca3993ae3861e79dc28b300b209f99e6abeab4d9"
+    sha256 cellar: :any,                 arm64_linux:   "b45e0a62fd26252f93f0b9a1f293a91df499df457114bed97db6fc9898832c39"
+    sha256 cellar: :any,                 x86_64_linux:  "cd761f6e65ded793e6791b0c9c04e73115685feee952ae0e25f36caa93c5d4c0"
+  end
+
   depends_on "rust" => :build
   depends_on "typst"
 
