@@ -10,6 +10,7 @@ on:
   schedule:
     # Every day at 0:5 UTC
     - cron: 5 0 * * *
+  workflow_dispatch:
 
 permissions: {}
 
@@ -27,6 +28,8 @@ jobs:
       - name: Set up Homebrew
         id: set-up-homebrew
         uses: Homebrew/actions/setup-homebrew@61b401267256bb9c047d6d1481b176d5772a0ba7 # 2026.11.23.1
+        with:
+          token: ${{ secrets.HOMEBREW_TAP_TOKEN }}
 
       - name: Set up git
         id: git_setup
@@ -34,7 +37,9 @@ jobs:
 
       - name: Bump formulae and casks
         env:
-          HOMEBREW_GITHUB_API_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # A personal token, not GITHUB_TOKEN: GitHub runs no workflows on a pull request
+          # that GITHUB_TOKEN opens, so test-bot would never build the bump's bottles.
+          HOMEBREW_GITHUB_API_TOKEN: ${{ secrets.HOMEBREW_TAP_TOKEN }}
           HOMEBREW_GIT_COMMITTER_NAME: ${{ steps.git_setup.outputs.name }}
           HOMEBREW_GIT_COMMITTER_EMAIL: ${{ steps.git_setup.outputs.email }}
           TAP_NAME: ${{ steps.set-up-homebrew.outputs.tap-name }}
