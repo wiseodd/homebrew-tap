@@ -1,18 +1,10 @@
 class Sortes < Formula
   desc "Question banks in Typst, sampled into exams with balanced versions"
   homepage "https://sortes.kristia.de"
-  url "https://github.com/wiseodd/sortes/archive/refs/tags/v0.1.0.tar.gz"
-  sha256 "3da96e4e7ddc8bb1366272f6874d54876ca1580aecf611a08cc5662a90ec3d58"
+  url "https://github.com/wiseodd/sortes/archive/refs/tags/v1.0.0.tar.gz"
+  sha256 "d5ef5cfac771761606b06b61649eb790e86f8611434ff9963a74f44ebb15db02"
   license "MIT"
   head "https://github.com/wiseodd/sortes.git", branch: "main"
-
-  bottle do
-    root_url "https://github.com/wiseodd/homebrew-tap/releases/download/sortes-0.1.0"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "8d8071794c7f6683d28e9c79752180a6aee6b3b472c46602eb0695ca33a76e8e"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "b76f2f58ab198fe516db06a0af94d4aa5807864724fc7c91072b43bce3e4a837"
-    sha256 cellar: :any,                 arm64_linux:   "1c2d1239728e39d24bfa95d7c1d3582a9ecc2936a290d0437065482eeae3c802"
-    sha256 cellar: :any,                 x86_64_linux:  "06efdc91dc16765de6e7a82e2ab2503b6f72cc41d71b381a0a4a7f5099794ca3"
-  end
 
   depends_on "rust" => :build
   depends_on "typst"
@@ -23,6 +15,7 @@ class Sortes < Formula
 
   def install
     system "cargo", "install", *std_cargo_args
+    generate_completions_from_executable(bin/"sortes", "completions")
   end
 
   test do
