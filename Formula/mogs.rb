@@ -7,6 +7,14 @@ class Mogs < Formula
   sha256 "f1b50b4d3714a53afea4aedcb130cd6b6840afa7e459226eb3fb66b0d3778cd1"
   license "MIT"
 
+  bottle do
+    root_url "https://github.com/wiseodd/homebrew-tap/releases/download/mogs-1.1.0"
+    sha256 cellar: :any, arm64_tahoe:   "64c8f88cb85153edbd2d9c8b7993e92f0af8076ae2f5f5d6e36bd4b7fd9db950"
+    sha256 cellar: :any, arm64_sequoia: "0a0ff4f4e3dc04fba3df4513e6e5260f80b98afe339f281cb3a1a2b44e6d10ed"
+    sha256 cellar: :any, arm64_linux:   "4b96c6fcd9ff6517ada9882271b7afa72263b82a5b1a091ca5f1245e53102f1f"
+    sha256 cellar: :any, x86_64_linux:  "92e9d7de64e27705fa461682361e9c17b27c11df9514b26e92fa829be333153c"
+  end
+
   # pyzmq builds with scikit-build-core, which otherwise compiles CMake and Ninja from PyPI.
   depends_on "cmake" => :build
   depends_on "maturin" => :build
