@@ -9,6 +9,10 @@ class Sortes < Formula
   depends_on "rust" => :build
   depends_on "typst"
 
+  on_macos do
+    depends_on arch: :arm64
+  end
+
   def install
     system "cargo", "install", *std_cargo_args
   end
